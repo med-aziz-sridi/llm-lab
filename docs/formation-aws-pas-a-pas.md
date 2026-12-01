@@ -568,7 +568,7 @@ sudo -iu ec2-user
 *Attendu : l'invite devient `[ec2-user@ip-... ~]$`.*
 
 3. Copiez-collez, une par une, les commandes du bloc **Download** de la page GitHub. La commande de vérification qui contient `shasum -a 256 -c` répond `shasum: command not found` : ce programme n'existe pas sur Amazon Linux 2023. Ignorez cette erreur, ou remplacez `shasum -a 256 -c` par `sha256sum -c` pour obtenir `OK`.
-4. Copiez-collez la commande `./config.sh --url ... --token ...` du bloc **Configure**. Validez chaque question par Entrée pour garder les valeurs par défaut. *Attendu : `Connected to GitHub`, `Runner successfully added` et `Settings Saved`.*
+4. Copiez-collez la commande `./config.sh --url ... --token ...` du bloc **Configure**, en ajoutant `--labels llm-deploy` à la fin. Pour un exécuteur déjà configuré, ajoutez le label personnalisé `llm-deploy` dans **Settings** > **Actions** > **Runners** > sélectionnez l'exécuteur de l'instance > **Edit**. N'ajoutez ce label qu'à l'instance EC2 destinée au déploiement. Validez chaque question par Entrée pour garder les valeurs par défaut. *Attendu : `Connected to GitHub`, `Runner successfully added` et `Settings Saved`.*
 5. Installez l'exécuteur comme service, pour qu'il redémarre avec l'instance.
 
 ```bash

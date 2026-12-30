@@ -73,7 +73,7 @@ aws ecr describe-repositories --query "repositories[].repositoryName" --output t
 *Attendu : votre numéro de compte à 12 chiffres, notez-le ; puis `An error occurred (ValidationError) … Stack with id llm-lab does not exist` ; puis une ligne vide.*
 
 **📸 Rendu** : la sortie de ces trois commandes.
-
+![alt text](image.png)
 ---
 
 [Sommaire](README.md) · [← Présentation](README.md) · [Étape 2 — Lab 4 : tout recréer avec CloudFormation →](etape-2-lab4-cloudformation.md)

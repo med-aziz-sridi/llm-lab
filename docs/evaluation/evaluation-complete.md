@@ -153,7 +153,7 @@ aws ecr create-repository --repository-name llm-app --region us-east-1
 1. Ouvrez **CloudShell** et clonez votre dépôt. Remplacez `GITHUB`.
 
 ```bash
-git clone https://github.com/GITHUB/llm-lab.git && cd llm-lab
+git clone https://github.com/med-aziz-sridi/llm-lab.git && cd llm-lab
 ```
 
 2. Déployez la pile. Remplacez `GITHUB` et `MON-CODE`.
@@ -162,7 +162,7 @@ git clone https://github.com/GITHUB/llm-lab.git && cd llm-lab
 aws cloudformation deploy --stack-name llm-lab \
   --template-file infra/stack.yaml \
   --parameter-overrides AccessCode=MON-CODE \
-      RepoUrl=https://github.com/GITHUB/llm-lab.git
+      RepoUrl=https://github.com/med-aziz-sridi/llm-lab.git
 ```
 
 *Attendu après 40 secondes environ : `Successfully created/updated stack - llm-lab`.*
@@ -731,7 +731,7 @@ Aucun modèle n'a été réentraîné : il a suffi de modifier un fichier texte 
 
 | Symptôme | Remède |
 | --- | --- |
-| `app/connaissances.md` n'existe pas dans votre dépôt, ou `/api/health` ne contient pas `"rag"` | Votre dépôt a été créé avant l'ajout du RAG. Dans CloudShell : `git clone https://github.com/GITHUB/llm-lab.git && cd llm-lab`, `git remote add modele https://github.com/nevermind78/llm-lab.git`, `git fetch modele`, `git checkout modele/main -- app tests finetune docker-compose.yml`, `git config user.name "PRÉNOM"`, `git config user.email "GITHUB@users.noreply.github.com"`, `git commit -m "Récupérer le RAG"`, `git push`. Au mot de passe, collez un jeton GitHub (**Settings** > **Developer settings** > **Personal access tokens**, droit `repo`) |
+| `app/connaissances.md` n'existe pas dans votre dépôt, ou `/api/health` ne contient pas `"rag"` | Votre dépôt a été créé avant l'ajout du RAG. Dans CloudShell : `git clone https://github.com/med-aziz-sridi/llm-lab.git && cd llm-lab`, `git remote add modele https://github.com/nevermind78/llm-lab.git`, `git fetch modele`, `git checkout modele/main -- app tests finetune docker-compose.yml`, `git config user.name "PRÉNOM"`, `git config user.email "GITHUB@users.noreply.github.com"`, `git commit -m "Récupérer le RAG"`, `git push`. Au mot de passe, collez un jeton GitHub (**Settings** > **Developer settings** > **Personal access tokens**, droit `repo`) |
 | En-tête : « RAG sans embedding » | `bge-m3` n'est pas installé : refaites la tâche 2 |
 | `"passages":0` après une minute | `docker compose logs app --tail 20` : la ligne `index_reporte` indique que l'index a échoué ; posez une question pour le relancer |
 | Réponse « Échec : recherche impossible » | Ollama ne répond pas ou `bge-m3` est absent : `docker compose exec ollama ollama list` |

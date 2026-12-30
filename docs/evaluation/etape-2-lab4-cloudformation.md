@@ -13,13 +13,14 @@ aws ecr create-repository --repository-name llm-app --region us-east-1
 ```
 
 *Attendu : un JSON contenant `"repositoryUri": "COMPTE.dkr.ecr.us-east-1.amazonaws.com/llm-app"`.*
+  
 
 ## Tâche 1 — Déployer la pile
 
 1. Ouvrez **CloudShell** et clonez votre dépôt. Remplacez `GITHUB`.
 
 ```bash
-git clone https://github.com/GITHUB/llm-lab.git && cd llm-lab
+git clone https://github.com/med-aziz-sridi/llm-lab.git && cd llm-lab
 ```
 
 2. Déployez la pile. Remplacez `GITHUB` et `MON-CODE`.
@@ -28,7 +29,7 @@ git clone https://github.com/GITHUB/llm-lab.git && cd llm-lab
 aws cloudformation deploy --stack-name llm-lab \
   --template-file infra/stack.yaml \
   --parameter-overrides AccessCode=MON-CODE \
-      RepoUrl=https://github.com/GITHUB/llm-lab.git
+      RepoUrl=https://github.com/med-aziz-sridi/llm-lab.git
 ```
 
 *Attendu après 40 secondes environ : `Successfully created/updated stack - llm-lab`.*
@@ -72,6 +73,8 @@ sudo tail -f /var/log/llm-lab-setup.log
 
 3. Dans `UserData`, repérez la ligne `until docker compose exec -T ollama ollama list; do sleep 2; done`. À quoi sert-elle ? Indice : juste après `docker compose up`, Ollama n'est pas encore prêt à répondre.
 
+--> Cette ligne sert à attendre qu'Ollama soit complètement démarré et prêt à répondre aux commandes avant de continuer l'exécution du script.
+
 ## Tâche 4 — Changer un paramètre (facultatif)
 
 On passe l'instance sur une `m7i.large`, environ 1,5 fois plus rapide, en modifiant un seul paramètre de la pile.
@@ -100,14 +103,20 @@ aws cloudformation describe-stacks --stack-name llm-lab \
 
 ## Point de contrôle
 
-- [ ] La pile `llm-lab` est à l'état `CREATE_COMPLETE` ou `UPDATE_COMPLETE`.
-- [ ] L'interface répond à l'adresse donnée par la sortie `Url`.
+- [X] La pile `llm-lab` est à l'état `CREATE_COMPLETE` ou `UPDATE_COMPLETE`.
+- [X] L'interface répond à l'adresse donnée par la sortie `Url`.
 
 ## Questions de synthèse
 
 1. Le modèle ne crée aucun rôle IAM. Pourquoi, dans le Learner Lab ?
+- Parce que le Learner Lab fournit déjà un rôle IAM préconfiguré. CloudFormation réutilise ce rôle au lieu d'en créer un nouveau, car les permissions de création de rôles IAM sont limitées.
 2. Le code d'accès est déclaré `NoEcho`. Que cache cette option, et que ne cache-t-elle pas ? Indice : `sudo cat /opt/llm/.env` sur l'instance.
+- Cache : la valeur du code d'accès dans les paramètres et les affichages CloudFormation.
+- Ne cache pas : la valeur réellement utilisée sur l'instance, par exemple dans le fichier /opt/llm/.env, accessible avec sudo cat.
 3. Citez deux avantages d'une pile par rapport à une installation faite à la main.
+- Automatisation et reproductibilité : on peut recréer toute l'infrastructure automatiquement à partir du fichier YAML, sans refaire les étapes manuellement.
+- Gestion simplifiée : on peut modifier les ressources et les paramètres depuis un seul fichier, et CloudFormation applique les changements automatiquement.
+
 
 ## Si ça bloque
 
@@ -119,7 +128,8 @@ aws cloudformation describe-stacks --stack-name llm-lab \
 | `Parameter validation failed` sur `AccessCode` | Le code doit compter au moins 6 caractères |
 
 **📸 Rendu** : la sortie de `describe-stacks` (tâche 1), et l'interface qui répond à une question.
-
+![alt text](image-1.png)
+![alt text](image-2.png)
 ---
 
 [Sommaire](README.md) · [← Étape 1 — Repartir de zéro](etape-1-repartir-de-zero.md) · [Étape 3 — Lab 5 : le pipeline CI/CD →](etape-3-lab5-pipeline.md)

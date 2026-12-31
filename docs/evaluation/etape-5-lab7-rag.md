@@ -201,10 +201,18 @@ Aucun modèle n'a été réentraîné : il a suffi de modifier un fichier texte 
 ## Questions de synthèse
 
 1. Comparez le fine-tuning du Lab 6 et le RAG : que faut-il refaire quand les frais changent ? Lequel des deux permet de citer ses sources ?
-2. À quoi sert le seuil de 0,45 ? Que se passerait-il avec un seuil de 0 ? Avec un seuil de 0,9 ?
-3. L'application ne cherche qu'à partir de la dernière question. Que se passe-t-il si l'on demande « Combien coûte le cycle ingénieur ? », puis « Et pour un étudiant étranger ? » ? Comment l'améliorer ?
-4. Demandez « Est-ce qu'il y a un internat à l'EPS ? ». Aucun passage n'en parle, et pourtant le modèle peut inventer. Pourquoi la consigne ne suffit-elle pas ?
 
+Si les frais changent, avec le fine-tuning il faut réentraîner le modèle, alors qu'avec le RAG il suffit de modifier le fichier connaissances.md. C'est le RAG qui permet de citer les sources, parce qu'on sait quels passages ont été utilisés.
+
+2. À quoi sert le seuil de 0,45 ? Que se passerait-il avec un seuil de 0 ? Avec un seuil de 0,9 ?
+Il sert à garder seulement les passages qui ont un rapport avec la question. Avec 0, on ajouterait toujours des passages, même hors sujet. Avec 0,9, presque aucun passage ne serait retenu et le RAG ne servirait plus à grand-chose.
+
+3. L'application ne cherche qu'à partir de la dernière question. Que se passe-t-il si l'on demande « Combien coûte le cycle ingénieur ? », puis « Et pour un étudiant étranger ? » ? Comment l'améliorer ?
+
+L'application cherche seulement avec cette phrase, donc elle ne sait pas qu'on parle des frais du cycle ingénieur. Elle peut trouver de mauvais passages. Pour améliorer, on peut ajouter la question précédente à la recherche.
+
+4. Demandez « Est-ce qu'il y a un internat à l'EPS ? ». Aucun passage n'en parle, et pourtant le modèle peut inventer. Pourquoi la consigne ne suffit-elle pas ?
+La consigne ne garantit pas que le modèle va obéir. Comme il n'a aucune information sur l'internat, il peut inventer une réponse qui semble correcte. On pourrait ajouter l'information dans connaissances.md après l'avoir vérifiée.
 ## Si ça bloque
 
 | Symptôme | Remède |
@@ -219,7 +227,8 @@ Aucun modèle n'a été réentraîné : il a suffi de modifier un fichier texte 
 | Après le commit, `passages` vaut toujours 53 | Le pipeline n'a pas fini, ou a échoué : onglet **Actions**. Vérifiez aussi la ligne vide avant `## Événements` |
 
 **📸 Rendu** : une réponse avec sa ligne « Sources », vos quatre rappels de la tâche 6, et la réponse sur la session TEF après votre commit de la tâche 7.
-
+![alt text](image-11.png)
+![alt text](image-10.png)
 ---
 
 [Sommaire](README.md) · [← Étape 4 — Lab 6 : spécialiser l'assistant](etape-4-lab6-modele-affine.md) · [Évaluation 1 — Registre de modèles et déploiement par le pipeline →](evaluation-1-registre-et-pipeline.md)

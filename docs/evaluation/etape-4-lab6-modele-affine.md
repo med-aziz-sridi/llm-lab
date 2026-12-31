@@ -12,7 +12,7 @@ L'entraînement demande une carte graphique, que le Learner Lab n'offre pas. Il 
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/nevermind78/llm-lab/blob/main/finetune/fine_tuning_colab.ipynb)
 
-**Votre propre assistant, sur le sujet de votre choix** : ouvrez le notebook [Google Colab](https://colab.research.google.com/github/nevermind78/llm-lab/blob/main/finetune/fine_tuning_colab.ipynb) (`finetune/fine_tuning_colab.ipynb`). Il entraîne le modèle sur la carte graphique gratuite de Colab, dépose le fichier GGUF dans votre Google Drive, puis affiche les commandes de ce lab adaptées à votre modèle : votre identifiant Drive à la tâche 2, votre nom de modèle à la tâche 3, votre prompt système à la tâche 4.
+**Votre propre assistant, sur le sujet de votre choix** : ouvrez le notebook [Google Colab](https://colab.research.google.com/github/nevermind78/llm-lab/blob/main/finetune/fine_tuning_colab.ipynb<<<<<<<<>>>>>>>>) (`finetune/fine_tuning_colab.ipynb`). Il entraîne le modèle sur la carte graphique gratuite de Colab, dépose le fichier GGUF dans votre Google Drive, puis affiche les commandes de ce lab adaptées à votre modèle : votre identifiant Drive à la tâche 2, votre nom de modèle à la tâche 3, votre prompt système à la tâche 4.
 
 Mesures faites pendant la préparation, sur 58 questions jamais vues à l'entraînement :
 
@@ -166,10 +166,16 @@ Le pipeline ne remplace que l'image (`APP_IMAGE`) dans `.env` : le choix du mod�
 ## Questions de synthèse
 
 1. Pourquoi évaluer sur des formulations différentes de celles de l'entraînement ?
+Pour vérifier que le modèle a appris l'information et pas seulement la phrase. Les utilisateurs ne poseront pas les questions exactement comme dans les données d'entraînement.
+
 2. Le modèle affiné pèse 2 Go, comme le modèle de base, et répond à la même vitesse. Pourquoi ?
+LoRA ajuste une petite partie des paramètres (0,75 %), dont les corrections sont ensuite fusionnées dans le modèle pour produire le GGUF. L'architecture, le nombre de paramètres et la quantification (q4_k_m) sont les mêmes, donc chaque token demande à peu près le même calcul.
 3. Où sont rangés le modèle et le choix du modèle : dans l'image ECR, sur le disque de l'instance, ou dans le dépôt GitHub ? Que se passe-t-il si la pile CloudFormation est recréée ?
+Les deux sont sur le disque de l'instance : le modèle dans le stockage d'Ollama, le choix dans /opt/llm/.env. Ils ne sont ni dans l'image ECR ni dans GitHub. Si la pile CloudFormation est recréée avec un nouveau disque
+
 4. Les frais changeront l'an prochain. Que faudra-t-il refaire ? Citez une approche qui éviterait de réentraîner le modèle. Attendu : une recherche documentaire (RAG), qui fournit au modèle le texte à jour au moment de la question.
 
+Mettre à jour les exemples question-réponse, réentraîner, exporter le GGUF, le redéployer et le réévaluer. Une recherche documentaire (RAG) évite le réentraînement : on met à jour le document, et le texte pertinent est fourni au modèle au moment de la question.
 ## Si ça bloque
 
 | Symptôme | Remède |
@@ -184,7 +190,8 @@ Le pipeline ne remplace que l'image (`APP_IMAGE`) dans `.env` : le choix du mod�
 | `evaluer.py` : `Connection refused` | Gardez `--url http://ollama:11434` : dans le conteneur, Ollama ne s'appelle pas `localhost` |
 
 **📸 Rendu** : l'en-tête « eps-assistant · modèle prêt », et les deux lignes de rappel de la tâche 5.
-
+![alt text](image-9.png)
+![alt text](image-8.png)
 ---
 
 [Sommaire](README.md) · [← Étape 3 — Lab 5 : le pipeline CI/CD](etape-3-lab5-pipeline.md) · [Étape 5 — Lab 7 : la recherche documentaire (RAG) →](etape-5-lab7-rag.md)

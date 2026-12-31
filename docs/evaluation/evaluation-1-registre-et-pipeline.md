@@ -23,6 +23,7 @@ aws s3api get-bucket-versioning --bucket $REGISTRE
 3. Console AWS > **S3** > **Buckets**. *Attendu : le bucket `llm-lab-modeles-COMPTE`, en `us-east-1`, avec le versionnage activé dans l'onglet **Properties**.*
 
 **📸 Rendu** : la sortie de `get-bucket-versioning`.
+![alt text](image-12.png)
 
 ## Partie 2 — Publier la version v1 dans le registre
 
@@ -52,6 +53,7 @@ aws s3 ls --recursive --human-readable s3://$REGISTRE/
 Le fichier est rangé selon le schéma `NOM/VERSION/model.gguf`. Gardez ce schéma pour toutes vos versions.
 
 **📸 Rendu** : la sortie de `aws s3 ls`.
+![alt text](image-13.png)
 
 ## Partie 3 — Décrire le modèle dans le dépôt
 
@@ -122,8 +124,15 @@ echo "Fichier .env mis à jour : l'étape suivante du pipeline redémarre l'appl
 2. **Commit changes**.
 3. Lisez le script et répondez dans `RENDU.md` :
    - Pourquoi le script ne télécharge-t-il rien quand le modèle est déjà dans Ollama ? Qu'est-ce que cela apporte pour un retour en arrière ?
+
+     Nothing is downloaded when the model is already in Ollama: line 16 checks ollama list first, so a rerun with the same version only updates .env. To roll back, you set MODEL_VERSION=v1 again and commit. v1 is still in Ollama, so the switch is instant and doesn't need S3.
+
+
    - Que se passe-t-il si `MODEL_SHA256` ne correspond pas au fichier téléchargé ? Le `.env` est-il modifié ?
+      the script deletes the file and stops with exit 1, and the pipeline goes red. .env is not changed, because the sed/printf lines (38–40) only run after that check. The app keeps serving the old model.
+
    - Le modèle est créé sous le nom `eps-assistant:v1`, et non `eps-assistant`. Pourquoi est-ce utile ?
+      with a tag per version, v1 and v2 can live side by side in Ollama, you can always tell which one is running, and rolling back is possible. A plain eps-assistant name would be overwritten by every deploy.
 
 ## Partie 5 — Brancher le script dans le pipeline
 

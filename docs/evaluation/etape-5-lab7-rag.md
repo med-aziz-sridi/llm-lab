@@ -28,8 +28,13 @@ Le code est déjà dans votre dépôt, désactivé par défaut. Quatre réglages
 1. Sur GitHub, ouvrez `app/connaissances.md`. *Attendu : un titre `##` par thème (« Identité et contact », « Formations », « Frais de scolarité 2026/2027 »…) et un paragraphe par information, 53 en tout. Les lignes qui commencent par `>` sont des notes, ignorées par l'application.*
 2. Ouvrez `app/main.py` et repérez les fonctions `lire_passages`, `rechercher` et `consigne`. Répondez :
    - Quelle opération mathématique mesure la proximité entre la question et un passage ?
+   La similarité cosinus, calculée à l'aide du produit scalaire entre les vecteurs normalisés de la question et des passages.
+
    - À quel endroit les passages sont-ils ajoutés aux messages envoyés au modèle ?
+   Dans la fonction consigne(passages), les passages sont formatés et ajoutés au prompt sous la section : Informations de référence, tirées des documents de l'école 
+
    - Que se passe-t-il si aucun passage ne dépasse le seuil ?
+   Si aucun passage n'atteint le seuil RAG_SEUIL, la liste sources reste vide.
 
 Si `app/connaissances.md` n'existe pas dans votre dépôt, voyez « Si ça bloque ».
 

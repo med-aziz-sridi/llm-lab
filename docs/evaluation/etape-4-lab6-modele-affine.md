@@ -26,6 +26,7 @@ Mesures faites pendant la préparation, sur 58 questions jamais vues à l'entra�
 1. Ouvrez votre interface web (adresse **Public IPv4 DNS** de l'instance `llm-lab`, en `http://`) et saisissez votre code d'accès.
 2. Posez la question : « Quelle est l'adresse de l'École Polytechnique de Sousse ? » *Attendu : une adresse inventée. Pendant la préparation, le modèle a répondu « Rue de la République, 8018 Sousse », qui est fausse.*
 3. Notez la réponse : vous la comparerez à la tâche 4.
+![alt text](image-7.png)
 
 ## Tâche 2 — Télécharger le modèle affiné sur l'instance
 

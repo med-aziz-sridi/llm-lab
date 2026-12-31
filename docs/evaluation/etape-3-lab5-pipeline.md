@@ -29,7 +29,7 @@ sudo ./svc.sh start
 *Attendu : une ligne `Active: active (running)`. Sur la page **Runners** de GitHub, l'exécuteur apparaît avec l'état **Idle**.*
 
 N'exécutez pas la commande `./run.sh` proposée par GitHub : le service la remplace.
-
+![alt text](image-3.png)
 ## Tâche 2 — Activer le pipeline
 
 1. GitHub > ouvrez `pipeline/ci-cd.yml` > bouton **Copy raw file**.
@@ -44,6 +44,7 @@ N'exécutez pas la commande `./run.sh` proposée par GitHub : le service la remp
 2. Tout en haut du fichier, sur la ligne `<title>…</title>`, ajoutez votre prénom juste avant `</title>`, par exemple `<title>LLM Lab 5DS PRÉNOM</title>`. Gardez « LLM Lab » au début : un test le vérifie. Puis **Commit changes**.
 3. Suivez l'onglet **Actions**, puis rechargez la page web. *Attendu, environ une minute après le commit : l'onglet du navigateur affiche le nouveau titre, et l'en-tête de la page un nouveau numéro de version, sans aucune commande sur l'instance.*
 4. Console ECR > `llm-app`. *Attendu : une image par commit déployé, étiquetée par son identifiant, en plus de `v1`.*
+![alt text](image-4.png)
 
 ## Tâche 4 — Voir le pipeline bloquer une erreur
 
@@ -58,7 +59,7 @@ FAILED tests/test_api.py::test_message_trop_long - AssertionError: assert 200 ==
 
 4. Rechargez la page web. *Attendu : la version en service n'a pas changé.*
 5. Remettez `4000`, validez, et vérifiez que le pipeline repasse au vert et déploie une nouvelle version.
-
+![alt text](image-5.png)
 ## Tâche 5 — Revenir à une version précédente
 
 1. Onglet **Actions** > ouvrez l'exécution verte de la tâche 2 > **Re-run all jobs** > **Re-run jobs**.
@@ -74,8 +75,16 @@ FAILED tests/test_api.py::test_message_trop_long - AssertionError: assert 200 ==
 ## Questions de synthèse
 
 1. Quelle étape du pipeline est de l'intégration continue, laquelle du déploiement continu ?
+- Intégration continue (CI) : l'étape test. Elle exécute automatiquement les tests unitaires avec pytest sur une machine GitHub Actions pour vérifier que le code fonctionne correctement.
+- Déploiement continu (CD) : l'étape deploy. Elle construit l'image Docker, la pousse dans Amazon ECR, la déploie sur l'instance EC2 et vérifie que la nouvelle version fonctionne.
+
 2. Pourquoi ne pas avoir collé les identifiants AWS du Learner Lab dans les secrets GitHub ?
+
+Parce que le runner self-hosted installé sur EC2 utilise directement le rôle IAM associé à l'instance pour accéder aux services AWS.
+
 3. La dernière étape interroge `/api/health`. Que se passerait-il sans elle si le conteneur ne démarrait pas ?
+
+Sans cette vérification, le pipeline pourrait afficher un déploiement réussi alors que le conteneur ne démarre pas correctement et que l'application est inaccessible. Le pipeline ne détecterait donc pas l'échec du démarrage.
 
 ## Si ça bloque
 
@@ -88,7 +97,7 @@ FAILED tests/test_api.py::test_message_trop_long - AssertionError: assert 200 ==
 | `name unknown: The repository with name 'llm-app' does not exist in the registry`, ou `RepositoryNotFoundException` | Le dépôt ECR `llm-app` n'existe pas : vous avez sauté la tâche 0 de l'étape 2, ou il a été supprimé. Dans CloudShell : `aws ecr create-repository --repository-name llm-app --region us-east-1`, puis **Actions** > l'exécution en échec > **Re-run jobs** > **Re-run failed jobs** |
 
 **📸 Rendu** : l'historique de l'onglet **Actions**, avec l'exécution rouge de la tâche 4 (test en échec, `deploy` ignoré) et les exécutions vertes.
-
+![alt text](image-6.png)
 ---
 
 [Sommaire](README.md) · [← Étape 2 — Lab 4 : tout recréer avec CloudFormation](etape-2-lab4-cloudformation.md) · [Étape 4 — Lab 6 : spécialiser l'assistant →](etape-4-lab6-modele-affine.md)
